@@ -1,0 +1,179 @@
+/* Ticket.css
+   Clean, responsive ticket / confirmation styles for TicketPage
+*/
+
+/* Theme variables */
+:root{
+  --bg: #071023;
+  --card: #0b1626;
+  --muted: #98a2b3;
+  --fg: #e6eef8;
+  --accent: #ff5a5f;      /* primary */
+  --accent-2: #ffd166;    /* secondary highlight */
+  --success: #3ddc84;
+  --danger: #ff6b6b;
+  --border: rgba(255,255,255,0.06);
+  --glass: rgba(255,255,255,0.03);
+  --radius: 14px;
+  --transition: 180ms cubic-bezier(.2,.9,.2,1);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Page background (if TicketPage is full page) */
+.ticket-container-root,
+body {
+  background: linear-gradient(180deg, #041024 0%, #03111b 100%);
+  color: var(--fg);
+  min-height: 100vh;
+  margin: 0;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Main container card */
+.ticket-container {
+  max-width: 760px;
+  margin: 48px auto;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: 0 14px 48px rgba(2,6,23,0.6);
+  backdrop-filter: blur(6px);
+}
+
+/* Header */
+.ticket-container h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+.ticket-container h3 {
+  margin-top: 18px;
+  color: var(--success);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Ticket details text */
+.ticket-container p {
+  margin: 10px 0;
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ticket-container p strong { color: var(--accent-2); font-weight:800; }
+
+/* Buttons area */
+.ticket-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Shared button styles */
+.ticket-buttons button {
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+  background: transparent;
+  color: var(--fg);
+  min-width: 110px;
+}
+
+/* Primary / Update button */
+.ticket-buttons button:first-child {
+  background: linear-gradient(90deg, var(--accent), #ff7b7f);
+  color: white;
+  border: none;
+  box-shadow: 0 10px 30px rgba(255,90,95,0.12);
+}
+
+/* Delete / danger button */
+.ticket-buttons button:nth-child(2) {
+  background: linear-gradient(90deg, #ff7b7f, var(--danger));
+  color: white;
+  border: none;
+  box-shadow: 0 10px 28px rgba(255,107,107,0.12);
+}
+
+/* Button hover/focus states */
+.ticket-buttons button:hover { transform: translateY(-3px); }
+.ticket-buttons button:active { transform: translateY(-1px) scale(.995); }
+.ticket-buttons button:focus { outline: 3px solid rgba(255,90,95,0.10); outline-offset: 2px; }
+
+/* Small detail row for ticket number or QR placeholder */
+.ticket-meta {
+  display:flex;
+  gap:16px;
+  align-items:center;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+.ticket-meta .pill {
+  padding:8px 12px;
+  border-radius:999px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  color:var(--muted);
+  font-weight:700;
+  font-size:13px;
+}
+
+/* QR / visual placeholder */
+.ticket-visual {
+  margin-top:18px;
+  display:flex;
+  gap:16px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.qr {
+  width:120px;
+  height:120px;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px dashed rgba(255,255,255,0.04);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  font-size:12px;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.45);
+}
+
+/* Responsive adjustments */
+@media (max-width: 720px) {
+  .ticket-container { margin: 18px; padding: 18px; }
+  .qr { width:96px; height:96px; }
+  .ticket-buttons { justify-content: stretch; }
+  .ticket-buttons button { flex:1; min-width: 0; }
+}
+
+/* Print friendliness */
+@media print {
+  body { background: white; color: black; }
+  .ticket-container { box-shadow: none; border: none; background: white; color: black; }
+  .ticket-buttons { display:none; }
+}
+
+/* Lightweight accessibility: better focus ring for keyboard users */
+button:focus-visible, a:focus-visible {
+  outline: 3px solid rgba(255,90,95,0.14);
+  outline-offset: 2px;
+}
+
+/* small helper text */
+.note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}

@@ -1,0 +1,117 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Container */
+.container {
+  background-color: #ffffff;
+  width: 600px;
+  padding: 30px 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  margin: 40px auto;
+  transition: all 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-3px);
+}
+
+/* Heading */
+h1 {
+  text-align: center;
+  color: #333;
+  margin-top: 20px;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+/* Paragraph */
+p {
+  color: #555;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+/* Labels */
+label {
+  display: block;
+  margin: 10px 0 5px;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #2575fc;
+  box-shadow: 0 0 5px rgba(37, 117, 252, 0.4);
+}
+
+/* Register Button */
+.register-btn {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+  background: linear-gradient(90deg, #2575fc, #6a11cb);
+  transform: scale(1.03);
+}
+
+/* Terms & Privacy */
+a {
+  color: #2575fc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Sign-in Link Section */
+.container.signin {
+  text-align: center;
+  background-color: #f1f1f1;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.container.signin a {
+  font-weight: bold;
+}
+
+/* Alert Component Wrapper (if used) */
+.alert {
+  margin: 15px auto;
+  width: 400px;
+  border-radius: 10px;
+  text-align: center;
+  padding: 10px;
+  font-weight: 500;
+}
